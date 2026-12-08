@@ -1,0 +1,25 @@
+name: Day 10 - Java CI
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Check out code
+        uses: actions/checkout@v7
+
+      - name: Set up Java 21
+        uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: '21'
+          cache: maven
+          cache-dependency-path: day-10-testing-ci-cd/pom.xml
+
+      - name: Build and test
+        working-directory: day-10-testing-ci-cd
+        run: ./mvnw -B test
