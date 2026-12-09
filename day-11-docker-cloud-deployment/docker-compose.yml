@@ -1,0 +1,11 @@
+services:
+  task-api:
+    build: .
+    container_name: task-api-container
+    ports:
+      - "8080:8080"
+    volumes:
+      - task-data:/app/data
+
+volumes:
+  task-data:
