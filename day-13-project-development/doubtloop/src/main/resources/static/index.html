@@ -1,0 +1,547 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DoubtLoop - Ask. Learn. Share. Grow.</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f5f7fb;
+            color: #263247;
+        }
+
+        header {
+            background: white;
+            padding: 20px 8%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 8px #00000010;
+        }
+
+        .brand {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+            gap: 3px;
+        }
+
+        .brand h1 {
+            color: #2563eb;
+            margin: 0;
+            font-family: "Trebuchet MS", "Segoe UI", sans-serif;
+            font-size: 28px;
+            font-weight: 800;
+            letter-spacing: 0.5px;
+            line-height: 1.1;
+        }
+
+        .brand span {
+            color: #64748b;
+            font-family: "Trebuchet MS", "Segoe UI", sans-serif;
+            font-size: 28px;
+            font-weight: 600;
+            line-height: 1.1;
+        }
+
+        .hero {
+            text-align: center;
+            padding: 45px 20px;
+            background: #eaf1ff;
+        }
+
+        .hero h2 {
+            font-size: 32px;
+            margin-bottom: 10px;
+        }
+
+        .hero p {
+            color: #64748b;
+        }
+
+        main {
+            max-width: 1400px;
+            margin: 30px auto;
+            padding: 0 20px;
+            display: grid;
+            grid-template-columns: minmax(300px, 0.85fr) minmax(0, 1.5fr);
+            gap: 24px;
+            align-items: start;
+        }
+
+        .card {
+            background: white;
+            padding: 24px;
+            border-radius: 12px;
+            margin-bottom: 24px;
+            box-shadow: 0 3px 12px #00000008;
+        }
+
+        h2, h3 {
+            margin-top: 0;
+        }
+
+        input, textarea, select {
+            width: 100%;
+            padding: 12px;
+            margin: 8px 0 15px;
+            border: 1px solid #dbe2ea;
+            border-radius: 7px;
+            font-size: 15px;
+        }
+
+        textarea {
+            min-height: 100px;
+            resize: vertical;
+        }
+
+        button {
+            background: #2563eb;
+            color: white;
+            border: none;
+            padding: 11px 18px;
+            border-radius: 7px;
+            cursor: pointer;
+            margin: 4px;
+        }
+
+        button:hover {
+            background: #1d4ed8;
+        }
+
+        .status {
+            color: #15803d;
+            font-size: 14px;
+            font-weight: bold;
+            margin: 10px 0;
+        }
+
+        .question {
+            border: 1px solid #e2e8f0;
+            padding: 18px;
+            border-radius: 10px;
+            margin-top: 15px;
+        }
+
+        .question h3 {
+            color: #1e40af;
+            margin-bottom: 8px;
+        }
+
+        .muted {
+            color: #64748b;
+            font-size: 14px;
+        }
+
+        .answer-box {
+            background: #f8fafc;
+            padding: 15px;
+            margin-top: 12px;
+            border-radius: 8px;
+        }
+
+        #message {
+            margin: 12px 0;
+            font-weight: bold;
+        }
+
+        footer {
+            text-align: center;
+            padding: 25px;
+            color: #64748b;
+        }
+
+        @media (max-width: 800px) {
+            main {
+                grid-template-columns: 1fr;
+                padding: 0 12px;
+            }
+
+            header {
+                padding: 16px 20px;
+                text-align: center;
+            }
+
+            .brand {
+                align-items: center;
+            }
+
+            .brand h1,
+            .brand span {
+                font-size: 22px;
+            }
+
+            .hero h2 {
+                font-size: 25px;
+            }
+
+            .card {
+                padding: 18px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <div class="brand">
+        <h1>DoubtLoop</h1>
+        <span>Ask. Learn. Share. Grow.</span>
+    </div>
+</header>
+
+<section class="hero">
+    <h2>Learn Together, Grow Together!</h2>
+    <p>A space where students ask questions and share knowledge.</p>
+</section>
+
+<main>
+
+    <section class="card">
+        <h2>Ask a Question</h2>
+
+        <form id="questionForm">
+            <input id="title" type="text"
+                   placeholder="Enter your question title" required>
+
+            <textarea id="description"
+                      placeholder="Explain your doubt..." required></textarea>
+
+            <select id="category" required>
+                <option value="">Select a category</option>
+                <option value="Programming">Programming</option>
+                <option value="Mathematics">Mathematics</option>
+                <option value="Science">Science</option>
+                <option value="Technology">Technology</option>
+                <option value="Other">Other</option>
+            </select>
+
+            <button type="submit">Post Question</button>
+        </form>
+
+        <p id="message"></p>
+    </section>
+
+    <section class="card">
+        <h2>Explore Questions</h2>
+
+        <input id="searchInput"
+               type="text"
+               placeholder="Search questions...">
+
+        <select id="categoryFilter">
+            <option value="">All Categories</option>
+            <option value="Programming">Programming</option>
+            <option value="Mathematics">Mathematics</option>
+            <option value="Science">Science</option>
+            <option value="Technology">Technology</option>
+            <option value="Other">Other</option>
+        </select>
+
+        <div id="questionList">
+            Loading questions...
+        </div>
+    </section>
+
+</main>
+
+<footer>
+    <p>© 2026 DoubtLoop | Ask. Learn. Share. Grow.</p>
+</footer>
+
+<script>
+    const API = "/api/questions";
+
+    const questionList = document.getElementById("questionList");
+    const message = document.getElementById("message");
+
+    let allQuestions = [];
+
+    async function loadQuestions() {
+        try {
+            const response = await fetch(API, {
+                cache: "no-store"
+            });
+
+            if (!response.ok) {
+                throw new Error("Server returned " + response.status);
+            }
+
+            allQuestions = await response.json();
+
+            displayQuestions(allQuestions);
+
+        } catch (error) {
+            questionList.textContent =
+                "Questions could not be loaded. Please make sure the DoubtLoop application is running, then refresh this page.";
+
+            console.error("Could not load questions:", error);
+        }
+    }
+
+    function displayQuestions(questions) {
+        questionList.innerHTML = "";
+
+        if (questions.length === 0) {
+            questionList.textContent = "No questions found.";
+            return;
+        }
+
+        questions.forEach(question => {
+            const div = document.createElement("div");
+            div.className = "question";
+
+            const title = document.createElement("h3");
+            title.textContent = question.title;
+
+            const description = document.createElement("p");
+            description.textContent = question.description;
+
+            const category = document.createElement("p");
+            category.className = "muted";
+            category.textContent =
+                "Category: " + (question.category || "Other");
+
+            const status = document.createElement("p");
+            status.className = "status";
+            status.textContent =
+                question.solved ? "✓ Solved" : "● Open";
+
+            const answerButton = document.createElement("button");
+            answerButton.textContent = "View / Add Answers";
+            answerButton.onclick = () =>
+                loadAnswers(question.id, div);
+
+            div.append(
+                title,
+                description,
+                category,
+                status,
+                answerButton
+            );
+
+            if (!question.solved) {
+                const solveButton = document.createElement("button");
+                solveButton.textContent = "Mark as Solved";
+                solveButton.onclick = () =>
+                    markSolved(question.id);
+
+                div.appendChild(solveButton);
+            }
+
+            questionList.appendChild(div);
+        });
+    }
+
+    document.getElementById("questionForm")
+        .addEventListener("submit", async event => {
+
+        event.preventDefault();
+
+        const question = {
+            title: document.getElementById("title").value,
+            description: document.getElementById("description").value,
+            category: document.getElementById("category").value
+        };
+
+        try {
+            const response = await fetch(API, {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json"
+                },
+                body: JSON.stringify(question)
+            });
+
+            if (!response.ok) {
+                throw new Error("Question could not be posted");
+            }
+
+            message.textContent =
+                "Question posted successfully!";
+
+            message.style.color = "green";
+
+            event.target.reset();
+
+            await loadQuestions();
+
+        } catch (error) {
+            message.textContent = error.message;
+            message.style.color = "red";
+        }
+    });
+
+    document.getElementById("searchInput")
+        .addEventListener("input", async event => {
+
+        const keyword = event.target.value.trim();
+
+        if (!keyword) {
+            applyCategoryFilter();
+            return;
+        }
+
+        try {
+            const response = await fetch(
+                API + "/search?keyword=" +
+                encodeURIComponent(keyword)
+            );
+
+            const results = await response.json();
+
+            displayQuestions(results);
+
+        } catch (error) {
+            console.error(error);
+        }
+    });
+
+    document.getElementById("categoryFilter")
+        .addEventListener("change", applyCategoryFilter);
+
+    function applyCategoryFilter() {
+        const selected =
+            document.getElementById("categoryFilter").value;
+
+        const keyword =
+            document.getElementById("searchInput")
+                .value.trim().toLowerCase();
+
+        const filtered = allQuestions.filter(question => {
+
+            const matchesCategory =
+                !selected || question.category === selected;
+
+            const matchesSearch =
+                !keyword ||
+                question.title.toLowerCase().includes(keyword) ||
+                question.description.toLowerCase().includes(keyword);
+
+            return matchesCategory && matchesSearch;
+        });
+
+        displayQuestions(filtered);
+    }
+
+    async function loadAnswers(questionId, container) {
+        try {
+            const response = await fetch(
+                API + "/" + questionId + "/answers"
+            );
+
+            const answers = await response.json();
+
+            let box = container.querySelector(".answer-box");
+
+            if (!box) {
+                box = document.createElement("div");
+                box.className = "answer-box";
+                container.appendChild(box);
+            }
+
+            box.innerHTML = "";
+
+            const heading = document.createElement("h4");
+            heading.textContent = "Answers";
+            box.appendChild(heading);
+
+            if (answers.length === 0) {
+                const empty = document.createElement("p");
+
+                empty.textContent =
+                    "No answers yet. Be the first to answer!";
+
+                box.appendChild(empty);
+            }
+
+            answers.forEach(answer => {
+                const p = document.createElement("p");
+
+                p.textContent =
+                    answer.content + " — " +
+                    (answer.author || "Student");
+
+                box.appendChild(p);
+            });
+
+            const textarea = document.createElement("textarea");
+            textarea.placeholder = "Write your answer...";
+
+            const author = document.createElement("input");
+            author.placeholder = "Your name";
+
+            const submit = document.createElement("button");
+            submit.textContent = "Submit Answer";
+
+            submit.onclick = async () => {
+
+                if (!textarea.value.trim() ||
+                    !author.value.trim()) {
+
+                    alert("Please enter your answer and name.");
+                    return;
+                }
+
+                const result = await fetch(
+                    API + "/" + questionId + "/answers",
+                    {
+                        method: "POST",
+                        headers: {
+                            "Content-Type": "application/json"
+                        },
+                        body: JSON.stringify({
+                            content: textarea.value,
+                            author: author.value
+                        })
+                    }
+                );
+
+                if (result.ok) {
+                    loadAnswers(questionId, container);
+                } else {
+                    alert("Could not submit answer.");
+                }
+            };
+
+            box.append(textarea, author, submit);
+
+        } catch (error) {
+            console.error(error);
+            alert("Could not load answers.");
+        }
+    }
+
+    async function markSolved(id) {
+        try {
+            const response = await fetch(
+                API + "/" + id + "/solve",
+                {
+                    method: "PUT"
+                }
+            );
+
+            if (!response.ok) {
+                throw new Error("Could not update question");
+            }
+
+            await loadQuestions();
+
+        } catch (error) {
+            alert(error.message);
+        }
+    }
+
+    loadQuestions();
+</script>
+
+</body>
+</html>
