@@ -2,11 +2,11 @@
 
 Welcome to my **15-Day Tech Streak** journey with Future Makers Hub (FMH)!
 
-This repository documents my daily learning, hands-on practice, experiments, and progress as I explore different areas of technology.
+This repository documents my 15 days of learning, hands-on practice, experiments, and project development as I explored different areas of technology.
 
 ## 🎯 My Goal
 
-My goal is to learn new technologies, improve my practical skills, build projects, and become more confident in solving real-world problems.
+My goal was to learn new technologies, improve my practical skills, build projects, and become more confident in solving real-world problems.
 
 ## 📅 Daily Progress
 
@@ -22,53 +22,101 @@ My goal is to learn new technologies, improve my practical skills, build project
 | Day 8 | Spring Boot | ✅ Completed |
 | Day 9 | Spring Boot Database Integration | ✅ Completed |
 | Day 10 | Testing & CI/CD | ✅ Completed |
-| Day 11 | Docker & Cloud Deployment | ✅ Completed |
+| Day 11 | Docker & Cloud Deployment Concepts | ✅ Completed |
 | Day 12 | AI-Assisted Project Planning – DoubtLoop | ✅ Completed |
-| Day 13 | Project Development | ⏳ Upcoming |
-| Day 14 | Testing & Deployment | ⏳ Upcoming |
-| Day 15 | Final Documentation | ⏳ Upcoming |
+| Day 13 | Project Development | ✅ Completed |
+| Day 14 | Testing & Project Improvements | ✅ Completed |
+| Day 15 | Final Documentation & Deployment | ✅ Completed |
 
 ## 🛠️ Technologies & Tools
 
-Throughout this journey, I have explored and practised:
+Throughout this journey, I explored and practised:
 
 - Git and GitHub
 - Linux Command Line
 - Prompt Engineering
 - GitHub Copilot
 - Java
-- SQL and Databases
+- SQL and H2 Database
 - REST APIs
 - Spring Boot
-- H2 Database
 - JUnit and Mockito
 - GitHub Actions
 - Docker and Docker Compose
+- HTML, CSS and JavaScript
 - AI-assisted development
+- Cloud deployment using Render
 
 ## 💡 Final Project – DoubtLoop
 
-For the final project, I have planned **DoubtLoop – Ask. Learn. Share. Grow.**
+### Ask. Learn. Share. Grow.
 
-DoubtLoop is a Student Learning and Knowledge-Sharing Platform where students can ask questions, share answers, and help each other learn.
+For my final project, I developed **DoubtLoop**, a Student Learning and Knowledge-Sharing Platform.
 
-Its special feature will be **Offline-First Learning Mode**, which aims to let users access saved learning content and prepare submissions even without an internet connection.
+DoubtLoop allows students to:
+- Register and log in.
+- Create and explore questions.
+- Search and filter questions.
+- Share answers and help other students.
+- Upvote helpful answers.
+- Mark questions as solved.
+- Manage their own questions and answers.
+- Maintain question drafts for later use.
 
-Project planning and documentation are available in the [`day-12-project-planning`](./day-12-project-planning/) folder.
+### 🌐 Live Application
+
+**[Open DoubtLoop](https://doubtloop.onrender.com)**
+
+### 💻 Source Code
+
+**[View DoubtLoop Source Code](./day-13-project-development/doubtloop/)**
+
+### 🚀 Docker & Cloud Deployment
+
+The application was containerized using Docker and Docker Compose, tested locally, and deployed as a Docker web service on Render.
+
+### 📚 Offline Learning Support
+
+DoubtLoop includes an offline status indicator, local question-draft saving and restoration, and a service worker that caches the application shell.
+
+## 📂 Project Documentation
+
+Detailed project documentation, screenshots and planning materials are available here:
+
+**[Day 15 – Final Documentation](./day-15-final-documentation/)**
+
+This includes:
+
+- Project README
+- Project architecture
+- Deployment documentation
+- AI usage documentation
+- Project roadmap
+- Application screenshots
+
+A separate copy is also available in the [Day 15 Documentation Repository](https://github.com/safuranishat/day-15-final-documentation).
 
 ## 📚 Learning in Public
 
-This repository is a record of my learning journey. Each day gives me an opportunity to explore something new, practise what I learn, and improve my technical skills.
+This repository is a record of my learning journey.
+
+Each day gave me an opportunity to explore something new, practise what I learned, solve problems, and improve my technical skills.
+
+There were challenges, errors, debugging sessions, and many small achievements along the way.
 
 I believe consistent learning and hands-on experience are important steps towards growth.
 
-## 🎉 Progress Update
+## 🎉 Final Progress Update
 
-**12 / 15 Days Completed!**
+**15 / 15 Days Completed! 🎯**
 
-Alhamdulillah, I have completed 12 days of learning and practical activities.
+Alhamdulillah, I successfully completed all 15 days of the Future Makers Hub Tech Streak!
 
-Three more days to go. Looking forward to building and completing my final project!
+From learning Git and Linux commands to developing, testing, containerizing, and deploying my own application, this journey helped me connect different technologies through one practical project.
+
+A big thank you to **Future Makers Hub** for providing this learning opportunity.
+
+Looking forward to learning more and building more projects. Insha Allah! ❤️
 
 ---
 
