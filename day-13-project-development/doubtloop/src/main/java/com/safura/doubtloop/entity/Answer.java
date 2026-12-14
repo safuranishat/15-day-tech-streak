@@ -17,9 +17,15 @@ public class Answer {
 
     private LocalDateTime createdAt = LocalDateTime.now();
 
+    private int upvotes = 0;
+
     @ManyToOne
     @JoinColumn(name = "question_id", nullable = false)
     private Question question;
+
+    @ManyToOne
+    @JoinColumn(name = "user_id")
+    private User user;
 
     public Answer() {
     }
@@ -44,6 +50,18 @@ public class Answer {
         return question;
     }
 
+    public User getUser() {
+        return user;
+    }
+
+    public int getUpvotes() {
+        return upvotes;
+    }
+
+    public void incrementUpvotes() {
+        this.upvotes++;
+    }
+
     public void setContent(String content) {
         this.content = content;
     }
@@ -54,5 +72,9 @@ public class Answer {
 
     public void setQuestion(Question question) {
         this.question = question;
+    }
+
+    public void setUser(User user) {
+        this.user = user;
     }
 }

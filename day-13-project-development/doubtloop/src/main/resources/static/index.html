@@ -3,6 +3,9 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#6554d9">
+    <link rel="manifest" href="/manifest.json">
+
     <title>DoubtLoop - Ask. Learn. Share. Grow.</title>
 
     <style>
@@ -10,141 +13,348 @@
             box-sizing: border-box;
         }
 
+        :root {
+            --primary: #6554d9;
+            --primary-dark: #5141bd;
+            --secondary: #8b5cf6;
+            --text: #263247;
+            --muted: #718096;
+            --background: #f6f5ff;
+            --white: #ffffff;
+        }
+
         body {
             margin: 0;
-            font-family: Arial, sans-serif;
-            background: #f5f7fb;
-            color: #263247;
+            font-family: "Trebuchet MS", "Segoe UI", sans-serif;
+            background: var(--background);
+            color: var(--text);
         }
 
         header {
             background: white;
             padding: 20px 8%;
             display: flex;
-            justify-content: space-between;
             align-items: center;
-            box-shadow: 0 2px 8px #00000010;
+            box-shadow: 0 3px 15px #5141bd12;
         }
 
         .brand {
             display: flex;
             flex-direction: column;
-            align-items: flex-start;
             gap: 3px;
         }
 
-        .brand h1 {
-            color: #2563eb;
+        .brand h1,
+        .brand span {
+            color: var(--primary);
             margin: 0;
             font-family: "Trebuchet MS", "Segoe UI", sans-serif;
-            font-size: 28px;
-            font-weight: 800;
-            letter-spacing: 0.5px;
             line-height: 1.1;
+        }
+
+        .brand h1 {
+            font-size: 30px;
+            font-weight: 900;
+            letter-spacing: 0.5px;
         }
 
         .brand span {
-            color: #64748b;
-            font-family: "Trebuchet MS", "Segoe UI", sans-serif;
-            font-size: 28px;
-            font-weight: 600;
-            line-height: 1.1;
+            font-size: 22px;
+            font-weight: 700;
         }
+
+
+        .auth-button {
+            background: var(--primary);
+            color: white;
+            border: none;
+            padding: 10px 16px;
+            border-radius: 9px;
+            font-weight: bold;
+            cursor: pointer;
+            font-family: inherit;
+        }
+
+        .auth-button:hover {
+            background: var(--primary-dark);
+        }
+
+
+        .auth-overlay { display:none; position:fixed; inset:0; background:#19143799;
+            z-index:1000; align-items:center; justify-content:center; padding:20px; }
+        .auth-card { background:white; width:100%; max-width:430px; padding:28px;
+            border-radius:18px; box-shadow:0 15px 50px #24165b30; }
+        .auth-card h2 { color:var(--primary); }
+        .auth-card input { width:100%; padding:12px; margin:7px 0 13px;
+            border:1px solid #d8d4f2; border-radius:9px; font:inherit; }
+        .auth-card label { font-weight:600; font-size:14px; }
+        .auth-close { float:right; border:0; background:transparent; font-size:22px; cursor:pointer; }
+        #authMessage { min-height:20px; font-size:14px; }
 
         .hero {
             text-align: center;
-            padding: 45px 20px;
-            background: #eaf1ff;
+            padding: 55px 20px;
+            background: linear-gradient(135deg, #e9e7ff, #f1eaff, #e6f2ff);
         }
 
         .hero h2 {
-            font-size: 32px;
-            margin-bottom: 10px;
+            font-size: 34px;
+            margin: 0 0 12px;
+            color: #43358f;
         }
 
         .hero p {
             color: #64748b;
+            font-size: 17px;
+        }
+
+        .hero-tag {
+            display: inline-block;
+            background: white;
+            color: var(--primary);
+            padding: 8px 16px;
+            border-radius: 30px;
+            font-weight: bold;
+            margin-bottom: 15px;
+            box-shadow: 0 3px 10px #6554d91a;
+        }
+
+        .stats {
+            display: flex;
+            justify-content: center;
+            gap: 18px;
+            flex-wrap: wrap;
+            margin-top: 25px;
+        }
+
+        .stat {
+            background: white;
+            padding: 13px 24px;
+            border-radius: 14px;
+            min-width: 155px;
+            box-shadow: 0 4px 15px #6554d915;
+        }
+
+        .stat strong {
+            display: block;
+            color: var(--primary);
+            font-size: 25px;
+        }
+
+        .stat span {
+            color: var(--muted);
+            font-size: 13px;
         }
 
         main {
             max-width: 1400px;
-            margin: 30px auto;
+            margin: 35px auto;
             padding: 0 20px;
             display: grid;
             grid-template-columns: minmax(300px, 0.85fr) minmax(0, 1.5fr);
-            gap: 24px;
+            gap: 25px;
             align-items: start;
         }
 
         .card {
             background: white;
-            padding: 24px;
-            border-radius: 12px;
+            padding: 25px;
+            border-radius: 18px;
             margin-bottom: 24px;
-            box-shadow: 0 3px 12px #00000008;
+            box-shadow: 0 5px 22px #5141bd0d;
+            border: 1px solid #eeeaff;
         }
 
-        h2, h3 {
+        .card h2 {
+            color: #43358f;
             margin-top: 0;
         }
 
-        input, textarea, select {
+        .section-subtitle {
+            color: var(--muted);
+            font-size: 14px;
+            margin-top: -8px;
+            margin-bottom: 20px;
+        }
+
+        input,
+        textarea,
+        select {
             width: 100%;
-            padding: 12px;
+            padding: 13px;
             margin: 8px 0 15px;
-            border: 1px solid #dbe2ea;
-            border-radius: 7px;
+            border: 1px solid #ddd9f5;
+            border-radius: 10px;
             font-size: 15px;
+            font-family: inherit;
+            background: #fcfbff;
+            color: var(--text);
+            transition: border 0.2s, box-shadow 0.2s;
+        }
+
+        input:focus,
+        textarea:focus,
+        select:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px #6554d91c;
         }
 
         textarea {
-            min-height: 100px;
+            min-height: 105px;
             resize: vertical;
         }
 
         button {
-            background: #2563eb;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
             color: white;
             border: none;
-            padding: 11px 18px;
-            border-radius: 7px;
+            padding: 12px 19px;
+            border-radius: 10px;
             cursor: pointer;
-            margin: 4px;
+            margin: 5px 5px 5px 0;
+            font-size: 14px;
+            font-weight: bold;
+            font-family: inherit;
+            transition: transform 0.2s, box-shadow 0.2s, background 0.2s;
+            box-shadow: 0 4px 10px #6554d926;
         }
 
         button:hover {
-            background: #1d4ed8;
+            transform: translateY(-3px);
+            box-shadow: 0 7px 16px #6554d940;
+        }
+
+        button:active {
+            transform: scale(0.96);
+        }
+
+        button:focus-visible {
+            outline: 3px solid #b8adff;
+            outline-offset: 3px;
+        }
+
+        .secondary-button {
+            background: #eeeaff;
+            color: #5141bd;
+            box-shadow: none;
+        }
+
+        .secondary-button:hover {
+            background: #e2dcff;
+            box-shadow: 0 5px 12px #6554d920;
+        }
+
+        .solve-button {
+            background: linear-gradient(135deg, #16a36a, #20b981);
+        }
+
+        .edit-button {
+            background: #eaf2ff;
+            color: #2861b9;
+            box-shadow: none;
+        }
+
+        .edit-button:hover {
+            background: #dceaff;
+            box-shadow: 0 5px 12px #2861b920;
+        }
+
+        .cancel-button {
+            background: #f1f2f6;
+            color: #596579;
+            box-shadow: none;
+        }
+
+        .cancel-button:hover {
+            background: #e4e6ed;
+            box-shadow: none;
         }
 
         .status {
+            display: inline-block;
+            padding: 8px 15px;
+            border-radius: 30px;
+            font-size: 16px;
+            font-weight: 900;
+            margin: 10px 0 13px;
+        }
+
+        .status.solved {
+            background: #dcfce9;
             color: #15803d;
-            font-size: 14px;
-            font-weight: bold;
-            margin: 10px 0;
+        }
+
+        .status.open {
+            background: #fff2d8;
+            color: #a16207;
         }
 
         .question {
-            border: 1px solid #e2e8f0;
-            padding: 18px;
-            border-radius: 10px;
-            margin-top: 15px;
+            border: 1px solid #e8e5f5;
+            padding: 20px;
+            border-radius: 15px;
+            margin-top: 17px;
+            background: linear-gradient(145deg, #ffffff, #fcfbff);
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        .question:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px #6554d914;
         }
 
         .question h3 {
-            color: #1e40af;
-            margin-bottom: 8px;
+            color: #5141bd;
+            margin: 0 0 10px;
+            font-size: 19px;
+        }
+
+        .question-description {
+            line-height: 1.6;
+            white-space: pre-wrap;
         }
 
         .muted {
-            color: #64748b;
+            color: var(--muted);
             font-size: 14px;
         }
 
         .answer-box {
-            background: #f8fafc;
-            padding: 15px;
-            margin-top: 12px;
-            border-radius: 8px;
+            background: #f7f6ff;
+            padding: 17px;
+            margin-top: 17px;
+            border-radius: 12px;
+            border: 1px solid #e9e5ff;
+        }
+
+        .answer-box h4 {
+            color: #5141bd;
+            font-size: 17px;
+            margin-top: 0;
+        }
+
+        .answer-item {
+            background: white;
+            padding: 14px;
+            border-radius: 10px;
+            margin: 12px 0;
+            border: 1px solid #eeeaff;
+        }
+
+        .answer-content {
+            white-space: pre-wrap;
+            line-height: 1.6;
+        }
+
+        .answer-author {
+            color: var(--muted);
+            font-size: 13px;
+            margin-bottom: 8px;
+        }
+
+        .answer-edit-area {
+            min-height: 90px;
         }
 
         #message {
@@ -152,10 +362,36 @@
             font-weight: bold;
         }
 
+        .empty-message {
+            padding: 20px;
+            text-align: center;
+            color: var(--muted);
+            background: #faf9ff;
+            border-radius: 12px;
+        }
+
         footer {
             text-align: center;
             padding: 25px;
-            color: #64748b;
+            color: var(--muted);
+        }
+
+        .confetti {
+            position: fixed;
+            top: -15px;
+            width: 9px;
+            height: 13px;
+            border-radius: 3px;
+            pointer-events: none;
+            z-index: 9999;
+            animation: fall 1.7s ease-in forwards;
+        }
+
+        @keyframes fall {
+            to {
+                transform: translateY(105vh) rotate(650deg);
+                opacity: 0;
+            }
         }
 
         @media (max-width: 800px) {
@@ -165,25 +401,55 @@
             }
 
             header {
-                padding: 16px 20px;
-                text-align: center;
+                padding: 18px 20px;
+                justify-content: center;
             }
 
             .brand {
                 align-items: center;
+                text-align: center;
             }
 
-            .brand h1,
+            .brand h1 {
+                font-size: 27px;
+            }
+
             .brand span {
-                font-size: 22px;
+                font-size: 19px;
+            }
+
+            .hero {
+                padding: 40px 15px;
             }
 
             .hero h2 {
-                font-size: 25px;
+                font-size: 26px;
+            }
+
+            .hero p {
+                font-size: 15px;
             }
 
             .card {
-                padding: 18px;
+                padding: 19px;
+            }
+
+            .stats {
+                gap: 10px;
+            }
+
+            .stat {
+                min-width: 130px;
+                padding: 12px;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            *,
+            *::before,
+            *::after {
+                animation-duration: 0.01ms !important;
+                transition-duration: 0.01ms !important;
             }
         }
     </style>
@@ -191,29 +457,70 @@
 
 <body>
 
-<header>
+<header style="justify-content: space-between; gap: 20px; flex-wrap: wrap;">
     <div class="brand">
         <h1>DoubtLoop</h1>
         <span>Ask. Learn. Share. Grow.</span>
     </div>
+
+    <div id="authArea" style="display:flex; align-items:center; gap:10px; flex-wrap:wrap;">
+        <button onclick="openAuth('login')" class="auth-button">Login</button>
+        <button onclick="openAuth('register')" class="auth-button">Register</button>
+    </div>
+
+    <div id="userArea" style="display:none; align-items:center; gap:10px; flex-wrap:wrap;">
+        <span id="welcomeUser" style="font-weight:bold; color:#5141bd;"></span>
+        <button onclick="loadProfile()" class="auth-button">My Profile</button>
+        <button onclick="logout()" class="auth-button">Logout</button>
+    </div>
 </header>
 
 <section class="hero">
+
+    <div class="hero-tag">✨ Your Learning Community</div>
+
     <h2>Learn Together, Grow Together!</h2>
-    <p>A space where students ask questions and share knowledge.</p>
+
+    <p>A space where students ask questions, share knowledge and help each other.</p>
+
+    <div class="stats">
+        <div class="stat">
+            <strong id="totalQuestions">0</strong>
+            <span>Questions Shared 📚</span>
+        </div>
+
+        <div class="stat">
+            <strong id="solvedQuestions">0</strong>
+            <span>Doubts Solved 🌟</span>
+        </div>
+    </div>
+
 </section>
 
 <main>
 
     <section class="card">
-        <h2>Ask a Question</h2>
+
+        <h2>💡 Ask a Question</h2>
+
+        <p class="section-subtitle">
+            Don't hesitate to ask. Every question is a step towards learning!
+        </p>
 
         <form id="questionForm">
-            <input id="title" type="text"
-                   placeholder="Enter your question title" required>
 
-            <textarea id="description"
-                      placeholder="Explain your doubt..." required></textarea>
+            <input
+                id="title"
+                type="text"
+                placeholder="Enter your question title"
+                required
+            >
+
+            <textarea
+                id="description"
+                placeholder="Explain your doubt..."
+                required
+            ></textarea>
 
             <select id="category" required>
                 <option value="">Select a category</option>
@@ -224,18 +531,28 @@
                 <option value="Other">Other</option>
             </select>
 
-            <button type="submit">Post Question</button>
+            <button type="submit">🚀 Post Question</button>
+
         </form>
 
-        <p id="message"></p>
+        <p id="message" aria-live="polite"></p>
+
     </section>
 
-    <section class="card">
-        <h2>Explore Questions</h2>
 
-        <input id="searchInput"
-               type="text"
-               placeholder="Search questions...">
+    <section class="card">
+
+        <h2>🌈 Explore Questions</h2>
+
+        <p class="section-subtitle">
+            Discover doubts, exchange ideas and learn something new.
+        </p>
+
+        <input
+            id="searchInput"
+            type="text"
+            placeholder="🔎 Search questions..."
+        >
 
         <select id="categoryFilter">
             <option value="">All Categories</option>
@@ -249,15 +566,26 @@
         <div id="questionList">
             Loading questions...
         </div>
+
     </section>
 
 </main>
 
 <footer>
-    <p>© 2026 DoubtLoop | Ask. Learn. Share. Grow.</p>
+    <p>© 2026 DoubtLoop | Ask. Learn. Share. Grow. 💜</p>
 </footer>
 
+
+
+<div id="authOverlay" class="auth-overlay" onclick="if(event.target===this) closeAuth()">
+  <div class="auth-card">
+    <button class="auth-close" onclick="closeAuth()">×</button>
+    <div id="authModalContent"></div>
+  </div>
+</div>
+
 <script>
+
     const API = "/api/questions";
 
     const questionList = document.getElementById("questionList");
@@ -265,8 +593,175 @@
 
     let allQuestions = [];
 
-    async function loadQuestions() {
+    let currentUser = null;
+
+    function closeAuth() {
+        document.getElementById("authOverlay").style.display = "none";
+    }
+
+    function showAuthMessage(text, error = true) {
+        const el = document.getElementById("authMessage");
+        if (el) {
+            el.textContent = text;
+            el.style.color = error ? "#dc2626" : "#15803d";
+        }
+    }
+
+    function openAuth(mode = "login") {
+        const registering = mode === "register";
+        const content = document.getElementById("authModalContent");
+
+        content.innerHTML = `
+            <h2>${registering ? "Create Your Account" : "Welcome Back!"}</h2>
+            <p>${registering ? "Join the DoubtLoop learning community." : "Login to continue learning."}</p>
+            <form id="authForm">
+                ${registering ? '<label>Full name</label><input id="authName" required maxlength="80"><label>Choose role</label><select id="authRole" required><option value="STUDENT">Student</option><option value="TEACHER">Teacher</option><option value="MENTOR">Mentor</option></select>' : ''}
+                <label>Email address</label>
+                <input id="authEmail" type="email" required>
+                <label>Password</label>
+                <input id="authPassword" type="password" required minlength="8">
+                ${registering ? '<label>Confirm password</label><input id="authConfirmPassword" type="password" required minlength="8">' : ''}
+                <p id="authMessage"></p>
+                <button class="auth-button" type="submit">${registering ? "Register" : "Login"}</button>
+            </form>
+            <p>${registering ? 'Already registered? <a href="#" id="switchAuth">Login</a>' : 'New student? <a href="#" id="switchAuth">Register</a>'}</p>`;
+
+        document.getElementById("authOverlay").style.display = "flex";
+        document.getElementById("switchAuth").onclick = e => {
+            e.preventDefault();
+            openAuth(registering ? "login" : "register");
+        };
+        document.getElementById("authForm").onsubmit = submitAuth;
+    }
+
+    async function submitAuth(event) {
+        event.preventDefault();
+
+        const registering = Boolean(document.getElementById("authName"));
+        const payload = {
+            email: document.getElementById("authEmail").value.trim(),
+            password: document.getElementById("authPassword").value
+        };
+
+        let endpoint = "/api/auth/login";
+
+        if (registering) {
+            payload.name = document.getElementById("authName").value.trim();
+            payload.role = document.getElementById("authRole").value;
+            payload.confirmPassword = document.getElementById("authConfirmPassword").value;
+
+            if (payload.password !== payload.confirmPassword) {
+                showAuthMessage("Passwords do not match.");
+                return;
+            }
+            endpoint = "/api/auth/register";
+        }
+
         try {
+            const response = await fetch(endpoint, {
+                method: "POST",
+                credentials: "same-origin",
+                headers: {"Content-Type": "application/json"},
+                body: JSON.stringify(payload)
+            });
+
+            const data = await response.json().catch(() => ({}));
+            if (!response.ok) {
+                throw new Error(data.message || data.error || "Please check your details.");
+            }
+
+            if (registering) {
+                openAuth("login");
+                document.getElementById("authEmail").value = payload.email;
+                showAuthMessage("Registration successful! Please log in.", false);
+            } else {
+                currentUser = data;
+                updateAuthUI();
+                closeAuth();
+                message.textContent = "Welcome to DoubtLoop, " + currentUser.name + "!";
+                message.style.color = "#15803d";
+            }
+        } catch (error) {
+            showAuthMessage(error.message);
+        }
+    }
+
+    function updateAuthUI() {
+        const loggedIn = Boolean(currentUser);
+        document.getElementById("authArea").style.display = loggedIn ? "none" : "flex";
+        document.getElementById("userArea").style.display = loggedIn ? "flex" : "none";
+        document.getElementById("welcomeUser").textContent =
+            loggedIn ? "Hi, " + currentUser.name + "!" : "";
+    }
+
+    async function checkSession() {
+        try {
+            const response = await fetch("/api/auth/me", {credentials:"same-origin"});
+            currentUser = response.ok ? await response.json() : null;
+        } catch {
+            currentUser = null;
+        }
+        updateAuthUI();
+    }
+
+    async function logout() {
+        try {
+            const response = await fetch("/api/auth/logout", {
+                method:"POST", credentials:"same-origin"
+            });
+            if (!response.ok) throw new Error("Logout failed.");
+            currentUser = null;
+            updateAuthUI();
+            message.textContent = "You have been logged out.";
+            message.style.color = "#15803d";
+        } catch (error) {
+            alert(error.message);
+        }
+    }
+
+    async function loadProfile() {
+        try {
+            const response = await fetch("/api/profile", {credentials:"same-origin"});
+            if (response.status === 401) {
+                currentUser = null;
+                updateAuthUI();
+                openAuth("login");
+                return;
+            }
+            if (!response.ok) throw new Error("Could not load your profile.");
+
+            const profile = await response.json();
+            const content = document.getElementById("authModalContent");
+            content.innerHTML = '<h2>My Student Profile</h2><div id="profileDetails"></div><button class="auth-button" onclick="closeAuth()">Close</button>';
+
+            const details = document.getElementById("profileDetails");
+            [
+                ["Name", profile.name],
+                ["Email", profile.email],
+                ["Questions posted", profile.questionsPosted],
+                ["Answers contributed", profile.answersContributed]
+            ].forEach(([label, value]) => {
+                const row = document.createElement("p");
+                const strong = document.createElement("strong");
+                strong.textContent = label + ": ";
+                row.append(strong, document.createTextNode(String(value)));
+                details.appendChild(row);
+            });
+
+            document.getElementById("authOverlay").style.display = "flex";
+        } catch (error) {
+            alert(error.message);
+        }
+    }
+
+
+
+    // LOAD QUESTIONS
+
+    async function loadQuestions() {
+
+        try {
+
             const response = await fetch(API, {
                 cache: "no-store"
             });
@@ -277,63 +772,177 @@
 
             allQuestions = await response.json();
 
-            displayQuestions(allQuestions);
+            updateStats();
+            applyFilters();
 
         } catch (error) {
+
             questionList.textContent =
-                "Questions could not be loaded. Please make sure the DoubtLoop application is running, then refresh this page.";
+                "Questions could not be loaded. Please make sure DoubtLoop is running and refresh the page.";
 
             console.error("Could not load questions:", error);
+
         }
     }
 
+
+    // UPDATE DASHBOARD STATISTICS
+
+    function updateStats() {
+
+        document.getElementById("totalQuestions").textContent =
+            allQuestions.length;
+
+        document.getElementById("solvedQuestions").textContent =
+            allQuestions.filter(question => question.solved).length;
+
+    }
+
+
+    // DISPLAY QUESTIONS
+
     function displayQuestions(questions) {
+
         questionList.innerHTML = "";
 
         if (questions.length === 0) {
-            questionList.textContent = "No questions found.";
+            const empty = document.createElement("div");
+            empty.className = "empty-message";
+            empty.textContent =
+                "No questions found. Be the first to start a discussion! 💜";
+            questionList.appendChild(empty);
             return;
         }
 
         questions.forEach(question => {
+
             const div = document.createElement("div");
             div.className = "question";
 
             const title = document.createElement("h3");
-            title.textContent = question.title;
+            title.textContent = "❓ " + question.title;
 
             const description = document.createElement("p");
+            description.className = "question-description";
             description.textContent = question.description;
 
             const category = document.createElement("p");
             category.className = "muted";
             category.textContent =
-                "Category: " + (question.category || "Other");
+                "📂 Category: " + (question.category || "Other");
 
-            const status = document.createElement("p");
-            status.className = "status";
+            const status = document.createElement("span");
+            status.className =
+                question.solved ? "status solved" : "status open";
             status.textContent =
                 question.solved ? "✓ Solved" : "● Open";
 
-            const answerButton = document.createElement("button");
-            answerButton.textContent = "View / Add Answers";
-            answerButton.onclick = () =>
-                loadAnswers(question.id, div);
+            const viewButton = document.createElement("button");
+            viewButton.className = "secondary-button";
+            viewButton.textContent = "👀 View Answers";
+            viewButton.onclick = () =>
+                loadAnswers(question.id, div, false);
+
+            const addButton = document.createElement("button");
+            addButton.className = "secondary-button";
+            addButton.style.marginLeft = "8px";
+            addButton.textContent = "✍️ Add Answer";
+            addButton.onclick = () =>
+                loadAnswers(question.id, div, true);
 
             div.append(
                 title,
                 description,
                 category,
                 status,
-                answerButton
+                document.createElement("br"),
+                viewButton,
+                addButton
             );
+
+            // EDIT AND DELETE: Only the question owner sees these buttons
+            if (currentUser && question.user &&
+                Number(question.user.id) === Number(currentUser.id)) {
+
+                const editButton = document.createElement("button");
+                editButton.className = "edit-button";
+                editButton.textContent = "✏️ Edit Question";
+
+                editButton.onclick = async () => {
+                    const newTitle = prompt("Edit question title:", question.title);
+                    if (newTitle === null) return;
+
+                    const newDescription = prompt(
+                        "Edit question description:", question.description
+                    );
+                    if (newDescription === null) return;
+
+                    if (!newTitle.trim() || !newDescription.trim()) {
+                        alert("Title and description cannot be empty.");
+                        return;
+                    }
+
+                    try {
+                        const response = await fetch(API + "/" + question.id, {
+                            method: "PUT",
+                            credentials: "same-origin",
+                            headers: {"Content-Type": "application/json"},
+                            body: JSON.stringify({
+                                title: newTitle.trim(),
+                                description: newDescription.trim(),
+                                category: question.category
+                            })
+                        });
+
+                        if (!response.ok) {
+                            throw new Error("Could not update question.");
+                        }
+
+                        alert("Question updated successfully!");
+                        await loadQuestions();
+
+                    } catch (error) {
+                        alert(error.message);
+                    }
+                };
+
+                const deleteButton = document.createElement("button");
+                deleteButton.className = "cancel-button";
+                deleteButton.style.marginLeft = "8px";
+                deleteButton.textContent = "🗑️ Delete Question";
+
+                deleteButton.onclick = async () => {
+                    if (!confirm(
+                        "Are you sure you want to delete this question and all its answers?"
+                    )) return;
+
+                    try {
+                        const response = await fetch(API + "/" + question.id, {
+                            method: "DELETE",
+                            credentials: "same-origin"
+                        });
+
+                        if (!response.ok) {
+                            throw new Error("Could not delete question.");
+                        }
+
+                        alert("Question deleted successfully!");
+                        await loadQuestions();
+
+                    } catch (error) {
+                        alert(error.message);
+                    }
+                };
+
+                div.append(editButton, deleteButton);
+            }
 
             if (!question.solved) {
                 const solveButton = document.createElement("button");
-                solveButton.textContent = "Mark as Solved";
+                solveButton.className = "solve-button";
+                solveButton.textContent = "✓ Mark as Solved";
                 solveButton.onclick = () =>
                     markSolved(question.id);
-
                 div.appendChild(solveButton);
             }
 
@@ -341,74 +950,74 @@
         });
     }
 
+
+    // POST A QUESTION
+
     document.getElementById("questionForm")
         .addEventListener("submit", async event => {
 
-        event.preventDefault();
+            event.preventDefault();
 
-        const question = {
-            title: document.getElementById("title").value,
-            description: document.getElementById("description").value,
-            category: document.getElementById("category").value
-        };
-
-        try {
-            const response = await fetch(API, {
-                method: "POST",
-                headers: {
-                    "Content-Type": "application/json"
-                },
-                body: JSON.stringify(question)
-            });
-
-            if (!response.ok) {
-                throw new Error("Question could not be posted");
+            if (!currentUser) {
+                openAuth("login");
+                showAuthMessage("Please log in before posting a question.");
+                return;
             }
 
-            message.textContent =
-                "Question posted successfully!";
+            const question = {
+                title: document.getElementById("title").value.trim(),
+                description: document.getElementById("description").value.trim(),
+                category: document.getElementById("category").value
+            };
 
-            message.style.color = "green";
+            try {
 
-            event.target.reset();
+                const response = await fetch(API, {
 
-            await loadQuestions();
+                    method: "POST",
 
-        } catch (error) {
-            message.textContent = error.message;
-            message.style.color = "red";
-        }
-    });
+                    headers: {
+                        "Content-Type": "application/json"
+                    },
+
+                    body: JSON.stringify(question)
+
+                });
+
+                if (!response.ok) {
+                    throw new Error("Question could not be posted.");
+                }
+
+                message.textContent =
+                    "🎉 Your question has been posted successfully!";
+
+                message.style.color = "#15803d";
+
+                event.target.reset();
+
+                await loadQuestions();
+
+            } catch (error) {
+
+                message.textContent = error.message;
+                message.style.color = "#dc2626";
+
+            }
+
+        });
+
+
+    // SEARCH AND CATEGORY FILTER
 
     document.getElementById("searchInput")
-        .addEventListener("input", async event => {
-
-        const keyword = event.target.value.trim();
-
-        if (!keyword) {
-            applyCategoryFilter();
-            return;
-        }
-
-        try {
-            const response = await fetch(
-                API + "/search?keyword=" +
-                encodeURIComponent(keyword)
-            );
-
-            const results = await response.json();
-
-            displayQuestions(results);
-
-        } catch (error) {
-            console.error(error);
-        }
-    });
+        .addEventListener("input", applyFilters);
 
     document.getElementById("categoryFilter")
-        .addEventListener("change", applyCategoryFilter);
+        .addEventListener("change", applyFilters);
 
-    function applyCategoryFilter() {
+
+    function applyFilters() {
+
         const selected =
             document.getElementById("categoryFilter").value;
 
@@ -418,110 +1027,366 @@
 
         const filtered = allQuestions.filter(question => {
 
+            const title = (question.title || "").toLowerCase();
+            const description = (question.description || "").toLowerCase();
+            const category = question.category || "Other";
+
             const matchesCategory =
-                !selected || question.category === selected;
+                !selected || category === selected;
 
             const matchesSearch =
                 !keyword ||
-                question.title.toLowerCase().includes(keyword) ||
-                question.description.toLowerCase().includes(keyword);
+                title.includes(keyword) ||
+                description.includes(keyword);
 
             return matchesCategory && matchesSearch;
+
         });
 
         displayQuestions(filtered);
+
     }
 
-    async function loadAnswers(questionId, container) {
+
+    // LOAD ANSWERS
+
+    async function loadAnswers(questionId, container, showForm = false) {
+
         try {
+
             const response = await fetch(
                 API + "/" + questionId + "/answers"
             );
+
+            if (!response.ok) {
+                throw new Error("Could not retrieve answers.");
+            }
 
             const answers = await response.json();
 
             let box = container.querySelector(".answer-box");
 
             if (!box) {
+
                 box = document.createElement("div");
                 box.className = "answer-box";
+
                 container.appendChild(box);
+
             }
 
             box.innerHTML = "";
 
             const heading = document.createElement("h4");
-            heading.textContent = "Answers";
+            heading.textContent = "💬 Answers";
+
             box.appendChild(heading);
 
             if (answers.length === 0) {
+
                 const empty = document.createElement("p");
 
                 empty.textContent =
-                    "No answers yet. Be the first to answer!";
+                    "No answers yet. Be the first to help! 🌟";
 
                 box.appendChild(empty);
+
             }
 
-            answers.forEach(answer => {
-                const p = document.createElement("p");
 
-                p.textContent =
-                    answer.content + " — " +
-                    (answer.author || "Student");
+            // DISPLAY EACH ANSWER
 
-                box.appendChild(p);
-            });
+answers.forEach(answer => {
 
-            const textarea = document.createElement("textarea");
-            textarea.placeholder = "Write your answer...";
+    const answerItem = document.createElement("div");
+    answerItem.className = "answer-item";
 
-            const author = document.createElement("input");
-            author.placeholder = "Your name";
+    const content = document.createElement("p");
+    content.className = "answer-content";
+    content.textContent = answer.content;
 
-            const submit = document.createElement("button");
-            submit.textContent = "Submit Answer";
+    const author = document.createElement("p");
+    author.className = "answer-author";
+    author.textContent =
+        "Answered by: " + (answer.author || "Student");
 
-            submit.onclick = async () => {
+    answerItem.append(content, author);
 
-                if (!textarea.value.trim() ||
-                    !author.value.trim()) {
+    // DISPLAY UPVOTE COUNT
+    const upvoteCount = document.createElement("p");
+    upvoteCount.className = "upvote-count";
+    upvoteCount.textContent = "👍 Upvotes: " + (answer.upvotes || 0);
 
-                    alert("Please enter your answer and name.");
-                    return;
+    // UPVOTE BUTTON
+    const upvoteButton = document.createElement("button");
+    upvoteButton.className = "secondary-button";
+    upvoteButton.textContent = "👍 Upvote";
+
+    upvoteButton.onclick = async () => {
+        if (!currentUser) {
+            alert("Please log in to upvote.");
+            openAuth("login");
+            return;
+        }
+
+        try {
+            const response = await fetch(
+                API + "/" + questionId + "/answers/" + answer.id + "/upvote",
+                {
+                    method: "POST",
+                    credentials: "same-origin"
                 }
+            );
 
-                const result = await fetch(
-                    API + "/" + questionId + "/answers",
+            if (!response.ok) {
+                throw new Error("Could not upvote.");
+            }
+
+            const updatedAnswer = await response.json();
+
+            upvoteCount.textContent =
+                "👍 Upvotes: " + updatedAnswer.upvotes;
+
+            upvoteButton.disabled = true;
+            upvoteButton.textContent = "👍 Upvoted";
+
+        } catch (error) {
+            alert(error.message);
+        }
+    };
+
+    answerItem.append(upvoteCount, upvoteButton);
+
+    // Show edit and delete buttons only to the answer owner
+    if (
+        currentUser &&
+        answer.user &&
+        Number(answer.user.id) === Number(currentUser.id)
+    ) {
+
+        const editButton = document.createElement("button");
+        editButton.className = "edit-button";
+        editButton.textContent = "✏️ Edit Answer";
+
+        editButton.onclick = () => {
+            showEditForm(
+                questionId,
+                answer,
+                answerItem,
+                container
+            );
+        };
+
+        const deleteButton = document.createElement("button");
+        deleteButton.className = "delete-button";
+        deleteButton.textContent = "🗑️ Delete Answer";
+        deleteButton.style.marginLeft = "8px";
+
+        deleteButton.onclick = async () => {
+
+            if (!confirm("Are you sure you want to delete this answer?")) {
+                return;
+            }
+
+            try {
+                const response = await fetch(
+                    API + "/" + questionId + "/answers/" + answer.id,
                     {
-                        method: "POST",
-                        headers: {
-                            "Content-Type": "application/json"
-                        },
-                        body: JSON.stringify({
-                            content: textarea.value,
-                            author: author.value
-                        })
+                        method: "DELETE",
+                        credentials: "same-origin"
                     }
                 );
 
-                if (result.ok) {
-                    loadAnswers(questionId, container);
-                } else {
-                    alert("Could not submit answer.");
+                if (!response.ok) {
+                    throw new Error("Could not delete answer.");
                 }
-            };
 
-            box.append(textarea, author, submit);
+                alert("Answer deleted successfully!");
 
-        } catch (error) {
-            console.error(error);
-            alert("Could not load answers.");
-        }
+                await loadAnswers(questionId, container, showForm);
+
+            } catch (error) {
+                alert(error.message);
+            }
+        };
+
+        answerItem.append(editButton, deleteButton);
     }
 
+    box.appendChild(answerItem);
+
+});
+
+
+            // SHOW ANSWER FORM ONLY WHEN ADD ANSWER IS CLICKED
+
+            if (showForm) {
+
+                const formHeading = document.createElement("h4");
+                formHeading.textContent = "✍️ Share Your Answer";
+                box.appendChild(formHeading);
+
+                if (!currentUser) {
+                    const prompt = document.createElement("p");
+                    prompt.textContent = "Please log in to share an answer.";
+
+                    const loginButton = document.createElement("button");
+                    loginButton.className = "auth-button";
+                    loginButton.textContent = "Login to Answer";
+                    loginButton.onclick = () => openAuth("login");
+
+                    box.append(prompt, loginButton);
+
+                } else {
+
+                    const textarea = document.createElement("textarea");
+                    textarea.placeholder = "Write your answer...";
+                    textarea.maxLength = 2000;
+
+                    const submit = document.createElement("button");
+                    submit.textContent = "🚀 Submit Answer";
+
+                    submit.onclick = async () => {
+
+                        const answerContent = textarea.value.trim();
+
+                        if (!answerContent) {
+                            alert("Please write your answer.");
+                            return;
+                        }
+
+                        try {
+                            const result = await fetch(
+                                API + "/" + questionId + "/answers",
+                                {
+                                    method: "POST",
+                                    credentials: "same-origin",
+                                    headers: {"Content-Type": "application/json"},
+                                    body: JSON.stringify({content: answerContent})
+                                }
+                            );
+
+                            if (result.status === 401) {
+                                currentUser = null;
+                                updateAuthUI();
+                                openAuth("login");
+                                showAuthMessage("Your session expired. Please log in again.");
+                                return;
+                            }
+
+                            if (!result.ok) {
+                                throw new Error("Could not submit answer.");
+                            }
+
+                            await loadAnswers(questionId, container, true);
+                            await loadQuestions();
+
+                        } catch (error) {
+                            alert(error.message);
+                        }
+                    };
+
+                    box.append(textarea, submit);
+                }
+            }
+
+        } catch (error) {
+
+            console.error(error);
+            alert("Could not load answers.");
+
+        }
+
+    }
+
+
+    // EDIT ANSWER FORM
+
+    function showEditForm(questionId, answer, answerItem, container) {
+
+        answerItem.innerHTML = "";
+
+        const heading = document.createElement("h4");
+        heading.textContent = "✏️ Edit Your Answer";
+
+        const textarea = document.createElement("textarea");
+        textarea.className = "answer-edit-area";
+        textarea.value = answer.content;
+        textarea.maxLength = 2000;
+
+        const saveButton = document.createElement("button");
+        saveButton.textContent = "💾 Save Changes";
+
+        const cancelButton = document.createElement("button");
+        cancelButton.className = "cancel-button";
+        cancelButton.textContent = "Cancel";
+
+        saveButton.onclick = async () => {
+
+            const updatedContent = textarea.value.trim();
+
+            if (!updatedContent) {
+
+                alert("Answer cannot be empty.");
+                return;
+
+            }
+
+            try {
+
+                const response = await fetch(
+                    API + "/" + questionId + "/answers/" + answer.id,
+                    {
+
+                        method: "PUT",
+
+                        headers: {
+                            "Content-Type": "application/json"
+                        },
+
+                        body: JSON.stringify({
+                            content: updatedContent
+                        })
+
+                    }
+                );
+
+                if (!response.ok) {
+                    throw new Error("Could not update answer.");
+                }
+
+                await loadAnswers(questionId, container);
+
+            } catch (error) {
+
+                alert(error.message);
+
+            }
+
+        };
+
+        cancelButton.onclick = () => {
+
+            loadAnswers(questionId, container);
+
+        };
+
+        answerItem.append(
+            heading,
+            textarea,
+            saveButton,
+            cancelButton
+        );
+
+    }
+
+
+    // MARK QUESTION AS SOLVED
+
     async function markSolved(id) {
+
         try {
+
             const response = await fetch(
                 API + "/" + id + "/solve",
                 {
@@ -530,18 +1395,122 @@
             );
 
             if (!response.ok) {
-                throw new Error("Could not update question");
+                throw new Error("Could not update question.");
             }
+
+            createCelebration();
 
             await loadQuestions();
 
         } catch (error) {
+
             alert(error.message);
+
         }
+
     }
 
+
+    // SMALL CELEBRATION EFFECT
+
+    function createCelebration() {
+
+        const colors = [
+            "#8b5cf6",
+            "#6554d9",
+            "#22c55e",
+            "#f59e0b",
+            "#ec4899",
+            "#38bdf8"
+        ];
+
+        for (let i = 0; i < 45; i++) {
+
+            const piece = document.createElement("div");
+
+            piece.className = "confetti";
+
+            piece.style.left = Math.random() * 100 + "vw";
+            piece.style.backgroundColor =
+                colors[Math.floor(Math.random() * colors.length)];
+
+            piece.style.animationDelay =
+                Math.random() * 0.5 + "s";
+
+            document.body.appendChild(piece);
+
+            setTimeout(() => piece.remove(), 2500);
+
+        }
+
+    }
+
+
+    // START APPLICATION
+
+    checkSession();
     loadQuestions();
+
 </script>
+
+
+    <section id="offlineTools" style="max-width:900px;margin:20px auto;padding:15px;background:white;border-radius:12px;">
+        <h3>Offline Learning Mode</h3>
+        <p id="connectionStatus">Checking connection...</p>
+        <button type="button" class="secondary-button" onclick="saveOfflineDraft()">Save question draft</button>
+        <button type="button" class="secondary-button" onclick="restoreOfflineDraft()">Restore draft</button>
+        <p id="offlineMessage" aria-live="polite"></p>
+    </section>
+
+    <script>
+    const offlineDraftKey = "doubtloop-question-draft";
+
+    function updateConnectionStatus() {
+        const el = document.getElementById("connectionStatus");
+        if (el) el.textContent = navigator.onLine
+            ? "🟢 You are online"
+            : "🔴 Offline mode: saved content remains available";
+    }
+
+    function saveOfflineDraft() {
+        const form = document.getElementById("questionForm");
+        if (!form) return;
+        const data = {};
+        new FormData(form).forEach((value, key) => data[key] = value);
+        localStorage.setItem(offlineDraftKey, JSON.stringify(data));
+        document.getElementById("offlineMessage").textContent =
+            "Draft saved on this device.";
+    }
+
+    function restoreOfflineDraft() {
+        const saved = localStorage.getItem(offlineDraftKey);
+        if (!saved) {
+            document.getElementById("offlineMessage").textContent =
+                "No saved draft found.";
+            return;
+        }
+        const data = JSON.parse(saved);
+        Object.entries(data).forEach(([key, value]) => {
+            const field = document.querySelector(
+                '#questionForm [name="' + CSS.escape(key) + '"]'
+            );
+            if (field) field.value = value;
+        });
+        document.getElementById("offlineMessage").textContent =
+            "Draft restored. Submit it when online.";
+    }
+
+    window.addEventListener("online", updateConnectionStatus);
+    window.addEventListener("offline", updateConnectionStatus);
+    updateConnectionStatus();
+
+    if ("serviceWorker" in navigator) {
+        window.addEventListener("load", () => {
+            navigator.serviceWorker.register("/service-worker.js")
+                .catch(error => console.error("Service worker:", error));
+        });
+    }
+    </script>
 
 </body>
 </html>

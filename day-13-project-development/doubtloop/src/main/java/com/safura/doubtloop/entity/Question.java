@@ -19,7 +19,12 @@ public class Question {
     private String category;
 
     private LocalDateTime createdAt = LocalDateTime.now();
+
     private boolean solved = false;
+
+    @ManyToOne
+    @JoinColumn(name = "user_id")
+    private User user;
 
     public Question() {
     }
@@ -43,10 +48,15 @@ public class Question {
     public LocalDateTime getCreatedAt() {
         return createdAt;
     }
-    
+
     public boolean isSolved() {
-    return solved;
-}
+        return solved;
+    }
+
+    public User getUser() {
+        return user;
+    }
+
     public void setTitle(String title) {
         this.title = title;
     }
@@ -58,8 +68,12 @@ public class Question {
     public void setCategory(String category) {
         this.category = category;
     }
-    
+
     public void setSolved(boolean solved) {
-    this.solved = solved;
-}
+        this.solved = solved;
+    }
+
+    public void setUser(User user) {
+        this.user = user;
+    }
 }

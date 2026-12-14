@@ -1,0 +1,10 @@
+{
+  "name": "DoubtLoop - Ask. Learn. Share. Grow.",
+  "short_name": "DoubtLoop",
+  "description": "A student doubt-solving and learning community.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#f6f5ff",
+  "theme_color": "#6554d9",
+  "icons": []
+}
