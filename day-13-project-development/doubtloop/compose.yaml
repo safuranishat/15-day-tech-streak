@@ -1,0 +1,12 @@
+services:
+  doubtloop:
+    build: .
+    container_name: doubtloop
+    ports:
+      - "8081:8080"
+    volumes:
+      - doubtloop-data:/app/data
+    restart: unless-stopped
+
+volumes:
+  doubtloop-data:

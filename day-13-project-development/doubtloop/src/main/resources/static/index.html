@@ -1473,29 +1473,33 @@ answers.forEach(answer => {
     }
 
     function saveOfflineDraft() {
-        const form = document.getElementById("questionForm");
-        if (!form) return;
-        const data = {};
-        new FormData(form).forEach((value, key) => data[key] = value);
+        const data = {
+            title: document.getElementById("title").value,
+            description: document.getElementById("description").value,
+            category: document.getElementById("category").value
+        };
+
         localStorage.setItem(offlineDraftKey, JSON.stringify(data));
+
         document.getElementById("offlineMessage").textContent =
             "Draft saved on this device.";
     }
 
     function restoreOfflineDraft() {
         const saved = localStorage.getItem(offlineDraftKey);
+
         if (!saved) {
             document.getElementById("offlineMessage").textContent =
                 "No saved draft found.";
             return;
         }
+
         const data = JSON.parse(saved);
-        Object.entries(data).forEach(([key, value]) => {
-            const field = document.querySelector(
-                '#questionForm [name="' + CSS.escape(key) + '"]'
-            );
-            if (field) field.value = value;
-        });
+
+        document.getElementById("title").value = data.title || "";
+        document.getElementById("description").value = data.description || "";
+        document.getElementById("category").value = data.category || "";
+
         document.getElementById("offlineMessage").textContent =
             "Draft restored. Submit it when online.";
     }
